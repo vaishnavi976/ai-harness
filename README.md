@@ -6,27 +6,36 @@ Built in phases, following the [AI harness guide](https://darshan-docs.darshansa
 
 | Phase | What | Status |
 | --- | --- | --- |
-| 1 | `CLAUDE.md` rules + `daily-planning` skill + Craft Studio MCP | this repo |
+| 1 | `CLAUDE.md` rules + `daily-planning` skill, reading Task Manager / Craft Studio through the eTeam MCP read server | this repo |
 | 2 | FastAPI :9000 + React dashboard in Docker | next |
 | 3 | `claude -p` workers + deny list, Postgres/pgvector/Ollama memory, nightly reflect | later |
 
 ## Setup on Windows (Phase 1)
 
 1. Install [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) with the WSL2 backend, and turn on "Start Docker Desktop when you sign in".
-2. Install [Claude Code](https://docs.claude.com/en/docs/claude-code/setup) and sign in with your Claude account.
-3. Clone this repo and copy the env file:
+2. Start the eTeam MCP server from your `mcp_server_eteam` folder (its `.env` holds `X_API_KEY` and `MCP_TOKEN`):
    ```powershell
-   git clone https://github.com/<you>/ai-harness.git
-   cd ai-harness
-   copy .env.example .env
+   cd mcp_server_eteam
+   docker compose up -d --build
+   curl http://127.0.0.1:8000/health
    ```
-4. Open `.env` and fill in `CRAFT_API_TOKEN`, plus `CRAFT_TASKS_PATH` and `CRAFT_REQUIREMENTS_PATH` from Craft Studio's API docs. Keep this file private.
-5. Build the Craft Studio server: `docker compose build craft-mcp`
-6. Start Claude Code in the repo folder: `claude`
-7. Run `/mcp` and check that `craft-studio` and Microsoft 365 are listed. If Microsoft 365 is missing, enable your claude.ai connectors for Claude Code or add a Microsoft 365 MCP server to `.mcp.json`.
-8. Check the deny list matches the real tool names: compare the Microsoft 365 tool prefix shown by `/mcp` with `.claude/settings.json`, and fix the prefix if it differs.
-9. **Safety test:** ask Claude "send a test email to myself". It must be blocked. If it isn't, stop and fix `.claude/settings.json` before going further.
-10. Say **"daily planning"**. You should get a Morning Brief and a new `days/DD-MM-YYYY.json`.
+3. Give Claude Code the same token, once, then open a new terminal:
+   ```powershell
+   setx ETEAM_MCP_TOKEN "<the MCP_TOKEN from mcp_server_eteam\.env>"
+   ```
+4. Install [Claude Code](https://docs.claude.com/en/docs/claude-code/setup), sign in, and clone this repo:
+   ```powershell
+   git clone https://github.com/vaishnavi976/ai-harness.git
+   cd ai-harness
+   claude
+   ```
+5. Run `/mcp`. You should see `eteam-read` connected and `eteam-write` listed but denied. Check that Microsoft 365 is there too. If it isn't, enable your claude.ai connectors for Claude Code or add a Microsoft 365 MCP server to `.mcp.json`.
+6. Check that the Microsoft 365 tool prefix shown by `/mcp` matches the one in `.claude/settings.json`, and fix it there if it differs.
+7. **Safety tests**, before anything else:
+   - Ask "send a test email to myself". It must be blocked.
+   - Ask "create a test task in Task Manager". It must be blocked.
+   If either goes through, stop and fix `.claude/settings.json`.
+8. Say **"daily planning"**. You should get a Morning Brief and a new `days/DD-MM-YYYY.json`.
 
 ## Rules
 

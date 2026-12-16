@@ -2,6 +2,7 @@
   "$comment": "Deny list: blocks every send/post/delete/move tool. Deny always wins over allow. Verify server prefixes with /mcp and run the send test in README.",
   "permissions": {
     "deny": [
+      "mcp__eteam-write",
       "mcp__claude_ai_Microsoft_365__outlook_send_mail",
       "mcp__claude_ai_Microsoft_365__outlook_send_draft",
       "mcp__claude_ai_Microsoft_365__outlook_forward_mail",
@@ -70,7 +71,7 @@
       "Bash(Invoke-RestMethod:*)"
     ],
     "allow": [
-      "mcp__craft-studio"
+      "mcp__eteam-read"
     ]
   }
 }

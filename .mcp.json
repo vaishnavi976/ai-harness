@@ -1,8 +1,18 @@
 {
   "mcpServers": {
-    "craft-studio": {
-      "command": "docker",
-      "args": ["compose", "run", "--rm", "-T", "craft-mcp"]
+    "eteam-read": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ETEAM_MCP_TOKEN}"
+      }
+    },
+    "eteam-write": {
+      "type": "http",
+      "url": "http://127.0.0.1:8001/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ETEAM_MCP_TOKEN}"
+      }
     }
   }
 }

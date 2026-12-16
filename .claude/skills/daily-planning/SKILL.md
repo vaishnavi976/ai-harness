@@ -20,7 +20,11 @@ Goal: one file, `days/DD-MM-YYYY.json` (IST date), that matches `schemas/day.sch
 
 **-1 REMEMBER.** If a memory tool is available, call `recall("daily planning")` and apply the lessons. If yesterday's day file exists, read it: carry over tasks with status `todo` or `in_progress`.
 
-**0 BOARD.** From the `craft-studio` MCP: list my open tasks and any requirements added or changed by product owners since the look-back. If the tool fails, note `"craft-studio": "failed"` in `sources` and continue.
+**0 BOARD.** From the `eteam-read` MCP server (read only):
+- `task_manager_list_tasks`: my open tasks (status not done). Use `task_manager_list_task_comments` only for tasks with new activity since the look-back.
+- `requirement_studio_list_requirements`: requirements added or changed by product owners since the look-back, and `requirement_studio_list_overdue_requirements`.
+- Link each task to its requirement where the ids match.
+If the server is down (it runs on 127.0.0.1:8000), note `"eteam": "failed"` in `sources` and continue.
 
 **1 PULL.** Using the Microsoft 365 tools (and Slack if connected):
 - Inbox since look-back, and Sent in the same window (to see what I already answered).
@@ -37,7 +41,7 @@ Goal: one file, `days/DD-MM-YYYY.json` (IST date), that matches `schemas/day.sch
 **3 WRITE.**
 - Re-read `days/<today>.json` from disk if it exists. Keep every `notes` field and every task I added by hand. Merge your tasks in by `id`.
 - Write the file. Validate it against `schemas/day.schema.json`.
-- Task ids: `<source>-<short id>` (for example `craft-1234`, `mail-AAMk…` first 12 chars, `teams-…`).
+- Task ids: `<source>-<short id>` (for example `task-1234`, `req-56`, `mail-AAMk…` first 12 chars, `teams-…`).
 
 **4 SHOW.** Reply with the Morning Brief:
 ```
@@ -47,10 +51,10 @@ P1: <n> · P2: <n> · P3: <n>
 Top 3:
 1. <title> (<source>) → <next action>
 ...
-Sources: mail ok · calendar ok · teams ok · slack skipped · craft-studio ok
+Sources: mail ok · calendar ok · teams ok · slack skipped · eteam ok
 ```
 
-**5 CREATE.** Only on my explicit "go" for named items: create or update tasks in Craft Studio. Until then, do nothing outside `days/`.
+**5 CREATE.** Not available yet: `eteam-write` is denied. List the Task Manager changes you'd suggest (new tasks, status updates) in the brief, and I'll do them myself. Do nothing outside `days/`.
 
 ## Never
 

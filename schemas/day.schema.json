@@ -36,7 +36,7 @@
       "properties": {
         "id": { "type": "string" },
         "title": { "type": "string" },
-        "source": { "enum": ["craft-studio", "mail", "calendar", "teams", "slack", "manual"] },
+        "source": { "enum": ["task-manager", "requirement", "mail", "calendar", "teams", "slack", "manual"] },
         "refs": { "type": "array", "items": { "type": "string" } },
         "from": { "type": "string" },
         "priority": { "enum": ["P1", "P2", "P3"] },

@@ -1,8 +1,0 @@
-# Phase 1: only the Craft Studio MCP server. Claude Code starts it on demand over stdio.
-# Phase 2-3 add: harness-api (FastAPI :9000 + Claude Code CLI), harness-db (Postgres 17 + pgvector), harness-ollama.
-services:
-  craft-mcp:
-    build: ./services/craft_mcp
-    env_file: .env
-    stdin_open: true
-    read_only: true
