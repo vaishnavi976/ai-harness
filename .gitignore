@@ -1,0 +1,9 @@
+# personal data: never commit
+days/*.json
+memory/
+traces/
+.env
+*.log
+__pycache__/
+.venv/
+node_modules/

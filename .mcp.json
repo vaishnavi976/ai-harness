@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "craft-studio": {
+      "command": "docker",
+      "args": ["compose", "run", "--rm", "-T", "craft-mcp"]
+    }
+  }
+}
