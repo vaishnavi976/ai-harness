@@ -68,7 +68,18 @@
       "Bash(git push:*)",
       "Bash(rm:*)",
       "Bash(Invoke-WebRequest:*)",
-      "Bash(Invoke-RestMethod:*)"
+      "Bash(Invoke-RestMethod:*)",
+      "mcp__claude_ai_Microsoft_365__outlook_untrash_thread",
+      "mcp__microsoft365__outlook_untrash_thread",
+      "PowerShell(curl:*)",
+      "PowerShell(wget:*)",
+      "PowerShell(Invoke-WebRequest:*)",
+      "PowerShell(Invoke-RestMethod:*)",
+      "PowerShell(iwr:*)",
+      "PowerShell(irm:*)",
+      "PowerShell(git push:*)",
+      "PowerShell(Remove-Item:*)",
+      "PowerShell(rm:*)"
     ],
     "allow": [
       "mcp__eteam-read"
