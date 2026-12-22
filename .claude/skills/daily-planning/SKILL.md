@@ -24,7 +24,10 @@ Goal: one file, `days/DD-MM-YYYY.json` (IST date), that matches `schemas/day.sch
 - `task_manager_list_tasks`: my open tasks (status not done). Use `task_manager_list_task_comments` only for tasks with new activity since the look-back.
 - `requirement_studio_list_requirements`: requirements added or changed by product owners since the look-back, and `requirement_studio_list_overdue_requirements`.
 - Link each task to its requirement where the ids match.
-If the server is down (it runs on 127.0.0.1:8000), note `"eteam": "failed"` in `sources` and continue.
+If the eTeam API fails (server down, 401, or 403), fall back in this order, as the guide says (API → email → browser):
+1. **Email:** search Outlook since the look-back for notification mails from myeteam.ai / HumanizeIQ (task assigned, status changed, comment, new or updated requirement). Turn each into a task with `source` `task-manager` or `requirement` and the mail as a `ref`.
+2. **Browser:** only if a browser tool for my own logged-in Chrome is available, open my Task Manager page on www.myeteam.ai and read the open tasks. Read only: never click buttons that change anything.
+Note which path worked in `sources`, e.g. `"eteam": "email-fallback"`, or `"failed"` if none did, and continue.
 
 **1 PULL.** Using the Microsoft 365 tools (and Slack if connected):
 - Inbox since look-back, and Sent in the same window (to see what I already answered).
